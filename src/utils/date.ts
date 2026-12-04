@@ -39,6 +39,12 @@ export const formatCardTime = (date: Date): string => {
   return `${hours}:${minutes}`;
 };
 
+/** 알림·공지사항 등에서 쓰는 전체 연도 날짜 문자열입니다 (YYYY.MM.DD). */
+export const formatFullDate = (date: Date): string => {
+  const { year, month, day } = parseDateParts(date);
+  return `${year}.${month}.${day}`;
+};
+
 /** API로 보낼 날짜 전용(시간 없음) 문자열로 변환합니다 (YYYY-MM-DD). */
 export const toDateOnlyString = (date: Date): string => {
   const { year, month, day } = parseDateParts(date);
