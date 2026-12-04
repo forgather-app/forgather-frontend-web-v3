@@ -1,16 +1,28 @@
 import { useTheme } from "@emotion/react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useGetProfileSuspense } from "@/api/generated/host-호스트";
-import type { ApiResponseHostProfileResponse } from "@/api/model";
+import {
+  getGetSettingQueryKey,
+  useGetSettingSuspense,
+  useUpdateSetting,
+} from "@/api/generated/notification-알림";
+import type {
+  ApiResponseHostProfileResponse,
+  ApiResponseNotificationSettingResponse,
+} from "@/api/model";
 import IcChevronRight from "@/assets/icons/ic_chevron_right.svg?react";
 import IcEdit from "@/assets/icons/ic_edit.svg?react";
 import IcLink from "@/assets/icons/ic_link.svg?react";
 import LogoWordmark from "@/assets/icons/logos/logo_wordmark.svg?react";
 import Divider from "@/components/@common/Divider/Divider";
 import ProfileImage from "@/components/@common/ProfileImage/ProfileImage";
+import Toggle from "@/components/@common/Toggle/Toggle";
 import NavigationBarLayout from "@/components/layout/NavigationBarLayout/NavigationBarLayout";
+import { ERROR_MESSAGES } from "@/constants/error";
 import useFlowBack from "@/hooks/@common/useFlowBack";
+import useSnackBar from "@/hooks/@common/useSnackBar";
 import { getAppVersion } from "@/utils/getClientHeaders";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { linkifyText } from "@/utils/linkifyText";
@@ -22,6 +34,8 @@ const MyPage = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const flowBack = useFlowBack();
+  const queryClient = useQueryClient();
+  const { showSnackBar } = useSnackBar();
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   // 이 페이지는 _appOnly 라우트 하위라 항상 앱 WebView UA를 통해 접근되므로
@@ -33,6 +47,35 @@ const MyPage = () => {
         (response as unknown as ApiResponseHostProfileResponse).data,
     },
   });
+  const { data: notificationSetting } = useGetSettingSuspense({
+    query: {
+      select: (response) =>
+        (response as unknown as ApiResponseNotificationSettingResponse).data,
+    },
+  });
+  const { mutate: updateSetting, isPending: isUpdatingSetting } =
+    useUpdateSetting();
+
+  const isNotificationEnabled = notificationSetting?.pushEnabled ?? true;
+
+  const handleToggleNotification = (checked: boolean) => {
+    if (isUpdatingSetting) return;
+
+    updateSetting(
+      { data: { pushEnabled: checked } },
+      {
+        onSuccess: () =>
+          queryClient.invalidateQueries({
+            queryKey: getGetSettingQueryKey(),
+          }),
+        onError: () =>
+          showSnackBar(
+            ERROR_MESSAGES.NOTIFICATION_SETTING_UPDATE_FAILED,
+            "error",
+          ),
+      },
+    );
+  };
 
   const pictureUrl = profile?.photoPath ? getImageUrl(profile.photoPath) : "";
   const nickname = profile?.nickname ?? "";
@@ -78,6 +121,26 @@ const MyPage = () => {
       <Divider color={theme.colors.gray.gray600} height={12} />
 
       <S.MenuList>
+        <li>
+          <S.MenuRow>
+            <span>알림 설정</span>
+            <Toggle
+              checked={isNotificationEnabled}
+              onChange={handleToggleNotification}
+              disabled={isUpdatingSetting}
+              ariaLabel="알림 설정"
+            />
+          </S.MenuRow>
+        </li>
+        <li>
+          <S.MenuButton
+            type="button"
+            onClick={() => navigate({ to: "/my-page/notices" })}
+          >
+            공지사항
+            <IcChevronRight aria-hidden="true" />
+          </S.MenuButton>
+        </li>
         <li>
           <S.MenuButton
             type="button"
