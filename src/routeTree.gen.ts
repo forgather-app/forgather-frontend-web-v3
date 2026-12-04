@@ -18,6 +18,7 @@ import { Route as AppOnlyAuthenticatedIndexRouteImport } from './routes/_appOnly
 import { Route as SpacesSpaceIdGuestRouteImport } from './routes/spaces/$spaceId/guest'
 import { Route as SpacesSpaceIdGuestIndexRouteImport } from './routes/spaces/$spaceId/guest/index'
 import { Route as AppOnlyAuthenticatedSignUpIndexRouteImport } from './routes/_appOnly/_authenticated/sign-up/index'
+import { Route as AppOnlyAuthenticatedNotificationsIndexRouteImport } from './routes/_appOnly/_authenticated/notifications/index'
 import { Route as AppOnlyAuthenticatedMyPageIndexRouteImport } from './routes/_appOnly/_authenticated/my-page/index'
 import { Route as AppOnlyAuthenticatedHomeIndexRouteImport } from './routes/_appOnly/_authenticated/home/index'
 import { Route as AppOnlyAuthenticatedCreateSpaceIndexRouteImport } from './routes/_appOnly/_authenticated/create-space/index'
@@ -28,9 +29,11 @@ import { Route as AppOnlyAuthenticatedMyPageTermsRouteImport } from './routes/_a
 import { Route as AppOnlyAuthenticatedMyPageEditRouteImport } from './routes/_appOnly/_authenticated/my-page/edit'
 import { Route as SpacesSpaceIdGuestGuestbookIndexRouteImport } from './routes/spaces/$spaceId/guest/guestbook/index'
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdIndexRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/index'
+import { Route as AppOnlyAuthenticatedMyPageNoticesIndexRouteImport } from './routes/_appOnly/_authenticated/my-page/notices/index'
 import { Route as SpacesSpaceIdGuestGuestbookWriteRouteImport } from './routes/spaces/$spaceId/guest/guestbook/write'
 import { Route as SpacesSpaceIdGuestGuestbookGuestbookIdRouteImport } from './routes/spaces/$spaceId/guest/guestbook/$guestbookId'
 import { Route as SpacesSpaceIdGuestArtworksArtworkIdRouteImport } from './routes/spaces/$spaceId/guest/artworks/$artworkId'
+import { Route as AppOnlyAuthenticatedMyPageNoticesNoticeIdRouteImport } from './routes/_appOnly/_authenticated/my-page/notices/$noticeId'
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdGuestbookIndexRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/guestbook/index'
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdEditIndexRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/edit/index'
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/create-product/index'
@@ -81,6 +84,12 @@ const AppOnlyAuthenticatedSignUpIndexRoute =
   AppOnlyAuthenticatedSignUpIndexRouteImport.update({
     id: '/sign-up/',
     path: '/sign-up/',
+    getParentRoute: () => AppOnlyAuthenticatedRoute,
+  } as any)
+const AppOnlyAuthenticatedNotificationsIndexRoute =
+  AppOnlyAuthenticatedNotificationsIndexRouteImport.update({
+    id: '/notifications/',
+    path: '/notifications/',
     getParentRoute: () => AppOnlyAuthenticatedRoute,
   } as any)
 const AppOnlyAuthenticatedMyPageIndexRoute =
@@ -143,6 +152,12 @@ const AppOnlyAuthenticatedSpacesSpaceIdIndexRoute =
     path: '/',
     getParentRoute: () => AppOnlyAuthenticatedSpacesSpaceIdRoute,
   } as any)
+const AppOnlyAuthenticatedMyPageNoticesIndexRoute =
+  AppOnlyAuthenticatedMyPageNoticesIndexRouteImport.update({
+    id: '/my-page/notices/',
+    path: '/my-page/notices/',
+    getParentRoute: () => AppOnlyAuthenticatedRoute,
+  } as any)
 const SpacesSpaceIdGuestGuestbookWriteRoute =
   SpacesSpaceIdGuestGuestbookWriteRouteImport.update({
     id: '/guestbook/write',
@@ -160,6 +175,12 @@ const SpacesSpaceIdGuestArtworksArtworkIdRoute =
     id: '/artworks/$artworkId',
     path: '/artworks/$artworkId',
     getParentRoute: () => SpacesSpaceIdGuestRoute,
+  } as any)
+const AppOnlyAuthenticatedMyPageNoticesNoticeIdRoute =
+  AppOnlyAuthenticatedMyPageNoticesNoticeIdRouteImport.update({
+    id: '/my-page/notices/$noticeId',
+    path: '/my-page/notices/$noticeId',
+    getParentRoute: () => AppOnlyAuthenticatedRoute,
   } as any)
 const AppOnlyAuthenticatedSpacesSpaceIdGuestbookIndexRoute =
   AppOnlyAuthenticatedSpacesSpaceIdGuestbookIndexRouteImport.update({
@@ -212,11 +233,14 @@ export interface FileRoutesByFullPath {
   '/create-space/': typeof AppOnlyAuthenticatedCreateSpaceIndexRoute
   '/home/': typeof AppOnlyAuthenticatedHomeIndexRoute
   '/my-page/': typeof AppOnlyAuthenticatedMyPageIndexRoute
+  '/notifications/': typeof AppOnlyAuthenticatedNotificationsIndexRoute
   '/sign-up/': typeof AppOnlyAuthenticatedSignUpIndexRoute
   '/spaces/$spaceId/guest/': typeof SpacesSpaceIdGuestIndexRoute
+  '/my-page/notices/$noticeId': typeof AppOnlyAuthenticatedMyPageNoticesNoticeIdRoute
   '/spaces/$spaceId/guest/artworks/$artworkId': typeof SpacesSpaceIdGuestArtworksArtworkIdRoute
   '/spaces/$spaceId/guest/guestbook/$guestbookId': typeof SpacesSpaceIdGuestGuestbookGuestbookIdRoute
   '/spaces/$spaceId/guest/guestbook/write': typeof SpacesSpaceIdGuestGuestbookWriteRoute
+  '/my-page/notices/': typeof AppOnlyAuthenticatedMyPageNoticesIndexRoute
   '/spaces/$spaceId/': typeof AppOnlyAuthenticatedSpacesSpaceIdIndexRoute
   '/spaces/$spaceId/guest/guestbook/': typeof SpacesSpaceIdGuestGuestbookIndexRoute
   '/spaces/$spaceId/guestbook/$guestbookId': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute
@@ -238,11 +262,14 @@ export interface FileRoutesByTo {
   '/create-space': typeof AppOnlyAuthenticatedCreateSpaceIndexRoute
   '/home': typeof AppOnlyAuthenticatedHomeIndexRoute
   '/my-page': typeof AppOnlyAuthenticatedMyPageIndexRoute
+  '/notifications': typeof AppOnlyAuthenticatedNotificationsIndexRoute
   '/sign-up': typeof AppOnlyAuthenticatedSignUpIndexRoute
   '/spaces/$spaceId/guest': typeof SpacesSpaceIdGuestIndexRoute
+  '/my-page/notices/$noticeId': typeof AppOnlyAuthenticatedMyPageNoticesNoticeIdRoute
   '/spaces/$spaceId/guest/artworks/$artworkId': typeof SpacesSpaceIdGuestArtworksArtworkIdRoute
   '/spaces/$spaceId/guest/guestbook/$guestbookId': typeof SpacesSpaceIdGuestGuestbookGuestbookIdRoute
   '/spaces/$spaceId/guest/guestbook/write': typeof SpacesSpaceIdGuestGuestbookWriteRoute
+  '/my-page/notices': typeof AppOnlyAuthenticatedMyPageNoticesIndexRoute
   '/spaces/$spaceId': typeof AppOnlyAuthenticatedSpacesSpaceIdIndexRoute
   '/spaces/$spaceId/guest/guestbook': typeof SpacesSpaceIdGuestGuestbookIndexRoute
   '/spaces/$spaceId/guestbook/$guestbookId': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute
@@ -269,11 +296,14 @@ export interface FileRoutesById {
   '/_appOnly/_authenticated/create-space/': typeof AppOnlyAuthenticatedCreateSpaceIndexRoute
   '/_appOnly/_authenticated/home/': typeof AppOnlyAuthenticatedHomeIndexRoute
   '/_appOnly/_authenticated/my-page/': typeof AppOnlyAuthenticatedMyPageIndexRoute
+  '/_appOnly/_authenticated/notifications/': typeof AppOnlyAuthenticatedNotificationsIndexRoute
   '/_appOnly/_authenticated/sign-up/': typeof AppOnlyAuthenticatedSignUpIndexRoute
   '/spaces/$spaceId/guest/': typeof SpacesSpaceIdGuestIndexRoute
+  '/_appOnly/_authenticated/my-page/notices/$noticeId': typeof AppOnlyAuthenticatedMyPageNoticesNoticeIdRoute
   '/spaces/$spaceId/guest/artworks/$artworkId': typeof SpacesSpaceIdGuestArtworksArtworkIdRoute
   '/spaces/$spaceId/guest/guestbook/$guestbookId': typeof SpacesSpaceIdGuestGuestbookGuestbookIdRoute
   '/spaces/$spaceId/guest/guestbook/write': typeof SpacesSpaceIdGuestGuestbookWriteRoute
+  '/_appOnly/_authenticated/my-page/notices/': typeof AppOnlyAuthenticatedMyPageNoticesIndexRoute
   '/_appOnly/_authenticated/spaces/$spaceId/': typeof AppOnlyAuthenticatedSpacesSpaceIdIndexRoute
   '/spaces/$spaceId/guest/guestbook/': typeof SpacesSpaceIdGuestGuestbookIndexRoute
   '/_appOnly/_authenticated/spaces/$spaceId/guestbook/$guestbookId': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute
@@ -299,11 +329,14 @@ export interface FileRouteTypes {
     | '/create-space/'
     | '/home/'
     | '/my-page/'
+    | '/notifications/'
     | '/sign-up/'
     | '/spaces/$spaceId/guest/'
+    | '/my-page/notices/$noticeId'
     | '/spaces/$spaceId/guest/artworks/$artworkId'
     | '/spaces/$spaceId/guest/guestbook/$guestbookId'
     | '/spaces/$spaceId/guest/guestbook/write'
+    | '/my-page/notices/'
     | '/spaces/$spaceId/'
     | '/spaces/$spaceId/guest/guestbook/'
     | '/spaces/$spaceId/guestbook/$guestbookId'
@@ -325,11 +358,14 @@ export interface FileRouteTypes {
     | '/create-space'
     | '/home'
     | '/my-page'
+    | '/notifications'
     | '/sign-up'
     | '/spaces/$spaceId/guest'
+    | '/my-page/notices/$noticeId'
     | '/spaces/$spaceId/guest/artworks/$artworkId'
     | '/spaces/$spaceId/guest/guestbook/$guestbookId'
     | '/spaces/$spaceId/guest/guestbook/write'
+    | '/my-page/notices'
     | '/spaces/$spaceId'
     | '/spaces/$spaceId/guest/guestbook'
     | '/spaces/$spaceId/guestbook/$guestbookId'
@@ -355,11 +391,14 @@ export interface FileRouteTypes {
     | '/_appOnly/_authenticated/create-space/'
     | '/_appOnly/_authenticated/home/'
     | '/_appOnly/_authenticated/my-page/'
+    | '/_appOnly/_authenticated/notifications/'
     | '/_appOnly/_authenticated/sign-up/'
     | '/spaces/$spaceId/guest/'
+    | '/_appOnly/_authenticated/my-page/notices/$noticeId'
     | '/spaces/$spaceId/guest/artworks/$artworkId'
     | '/spaces/$spaceId/guest/guestbook/$guestbookId'
     | '/spaces/$spaceId/guest/guestbook/write'
+    | '/_appOnly/_authenticated/my-page/notices/'
     | '/_appOnly/_authenticated/spaces/$spaceId/'
     | '/spaces/$spaceId/guest/guestbook/'
     | '/_appOnly/_authenticated/spaces/$spaceId/guestbook/$guestbookId'
@@ -442,6 +481,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOnlyAuthenticatedSignUpIndexRouteImport
       parentRoute: typeof AppOnlyAuthenticatedRoute
     }
+    '/_appOnly/_authenticated/notifications/': {
+      id: '/_appOnly/_authenticated/notifications/'
+      path: '/notifications'
+      fullPath: '/notifications/'
+      preLoaderRoute: typeof AppOnlyAuthenticatedNotificationsIndexRouteImport
+      parentRoute: typeof AppOnlyAuthenticatedRoute
+    }
     '/_appOnly/_authenticated/my-page/': {
       id: '/_appOnly/_authenticated/my-page/'
       path: '/my-page'
@@ -512,6 +558,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdIndexRouteImport
       parentRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdRoute
     }
+    '/_appOnly/_authenticated/my-page/notices/': {
+      id: '/_appOnly/_authenticated/my-page/notices/'
+      path: '/my-page/notices'
+      fullPath: '/my-page/notices/'
+      preLoaderRoute: typeof AppOnlyAuthenticatedMyPageNoticesIndexRouteImport
+      parentRoute: typeof AppOnlyAuthenticatedRoute
+    }
     '/spaces/$spaceId/guest/guestbook/write': {
       id: '/spaces/$spaceId/guest/guestbook/write'
       path: '/guestbook/write'
@@ -532,6 +585,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/spaces/$spaceId/guest/artworks/$artworkId'
       preLoaderRoute: typeof SpacesSpaceIdGuestArtworksArtworkIdRouteImport
       parentRoute: typeof SpacesSpaceIdGuestRoute
+    }
+    '/_appOnly/_authenticated/my-page/notices/$noticeId': {
+      id: '/_appOnly/_authenticated/my-page/notices/$noticeId'
+      path: '/my-page/notices/$noticeId'
+      fullPath: '/my-page/notices/$noticeId'
+      preLoaderRoute: typeof AppOnlyAuthenticatedMyPageNoticesNoticeIdRouteImport
+      parentRoute: typeof AppOnlyAuthenticatedRoute
     }
     '/_appOnly/_authenticated/spaces/$spaceId/guestbook/': {
       id: '/_appOnly/_authenticated/spaces/$spaceId/guestbook/'
@@ -621,7 +681,10 @@ interface AppOnlyAuthenticatedRouteChildren {
   AppOnlyAuthenticatedCreateSpaceIndexRoute: typeof AppOnlyAuthenticatedCreateSpaceIndexRoute
   AppOnlyAuthenticatedHomeIndexRoute: typeof AppOnlyAuthenticatedHomeIndexRoute
   AppOnlyAuthenticatedMyPageIndexRoute: typeof AppOnlyAuthenticatedMyPageIndexRoute
+  AppOnlyAuthenticatedNotificationsIndexRoute: typeof AppOnlyAuthenticatedNotificationsIndexRoute
   AppOnlyAuthenticatedSignUpIndexRoute: typeof AppOnlyAuthenticatedSignUpIndexRoute
+  AppOnlyAuthenticatedMyPageNoticesNoticeIdRoute: typeof AppOnlyAuthenticatedMyPageNoticesNoticeIdRoute
+  AppOnlyAuthenticatedMyPageNoticesIndexRoute: typeof AppOnlyAuthenticatedMyPageNoticesIndexRoute
 }
 
 const AppOnlyAuthenticatedRouteChildren: AppOnlyAuthenticatedRouteChildren = {
@@ -638,7 +701,13 @@ const AppOnlyAuthenticatedRouteChildren: AppOnlyAuthenticatedRouteChildren = {
     AppOnlyAuthenticatedCreateSpaceIndexRoute,
   AppOnlyAuthenticatedHomeIndexRoute: AppOnlyAuthenticatedHomeIndexRoute,
   AppOnlyAuthenticatedMyPageIndexRoute: AppOnlyAuthenticatedMyPageIndexRoute,
+  AppOnlyAuthenticatedNotificationsIndexRoute:
+    AppOnlyAuthenticatedNotificationsIndexRoute,
   AppOnlyAuthenticatedSignUpIndexRoute: AppOnlyAuthenticatedSignUpIndexRoute,
+  AppOnlyAuthenticatedMyPageNoticesNoticeIdRoute:
+    AppOnlyAuthenticatedMyPageNoticesNoticeIdRoute,
+  AppOnlyAuthenticatedMyPageNoticesIndexRoute:
+    AppOnlyAuthenticatedMyPageNoticesIndexRoute,
 }
 
 const AppOnlyAuthenticatedRouteWithChildren =

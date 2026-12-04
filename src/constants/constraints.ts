@@ -37,13 +37,19 @@ export const CONSTRAINTS = {
   },
 
   IMAGE: {
-    /** presigned URL 업로드용 webp 변환 시 긴 변 최대 길이(px) */
-    UPLOAD_MAX_DIMENSION: 1920,
+    /** presigned URL 업로드용 webp 변환 시 긴 변 최대 길이(px). 확대 감상 시 픽셀이 보이는
+     * 문제로 1920에서 상향하되, 장당 용량(최대 10장 첨부 가능)을 고려해 4096이 아닌
+     * 2560으로 절충 */
+    UPLOAD_MAX_DIMENSION: 2560,
     /** presigned URL 업로드용 webp 변환 품질(0~1) */
     UPLOAD_QUALITY: 0.9,
   },
 
   GUEST_BOOK_LIST: {
     PAGE_SIZE: 20,
+  },
+
+  NOTICE_LIST: {
+    PAGE_SIZE: 15,
   },
 };
