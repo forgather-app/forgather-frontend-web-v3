@@ -29,13 +29,15 @@ export const Header = styled.header`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 5px;
   padding: 24px 0 0;
 `;
 
-export const UserProfile = styled.div`
+export const UserProfile = styled.button`
   display: flex;
   gap: 12px;
   align-items: center;
+  text-align: left;
 `;
 
 export const UserName = styled.h2`
@@ -51,6 +53,7 @@ export const HeaderActions = styled.div`
 `;
 
 export const IconButton = styled.button`
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,6 +62,24 @@ export const IconButton = styled.button`
   border-radius: 12px;
   background-color: ${({ theme }) => theme.colors.gray.gray600};
   color: ${({ theme }) => theme.colors.gray.gray200};
+`;
+
+export const Badge = styled.span`
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: ${({ theme }) => theme.colors.semantic.alertRed};
+  color: ${({ theme }) => theme.colors.gray.white};
+  /* TODO: 토큰 없음 - 10px/700 (뱃지 전용 작은 숫자 서체) */
+  font-size: 10px;
+  font-weight: 700;
 `;
 
 export const PlusIcon = styled(IcPlus)`
