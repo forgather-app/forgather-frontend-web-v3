@@ -52,7 +52,12 @@ export const LANDING_TESTIMONIALS: LandingTestimonial[] = [
   },
 ];
 
-export type LandingFeatureId = "space" | "share" | "guestbook" | "artwork";
+export type LandingFeatureId =
+  | "space"
+  | "share"
+  | "guestbook"
+  | "artwork"
+  | "pdf";
 
 export interface LandingFeature {
   id: LandingFeatureId;
@@ -77,6 +82,13 @@ export const LANDING_FEATURES: LandingFeature[] = [
       "QR 코드와 카카오톡으로 전시 링크를 손쉽게 나누고,\n소중한 사람들을 초대해보세요",
   },
   {
+    id: "artwork",
+    eyebrow: "작품소개",
+    heading: "공들여 만든 작품을 상세하게 소개해보세요",
+    description:
+      "작품에 담긴 생각과 과정, 전하고 싶은 이야기를 함께 남겨보세요",
+  },
+  {
     // "^"는 모바일에서만 줄바꿈되는 지점을 표시한다 (PC는 한 줄로 표시)
     id: "guestbook",
     eyebrow: "방명록",
@@ -85,10 +97,9 @@ export const LANDING_FEATURES: LandingFeature[] = [
       "전시를 찾아준 사람들의 따뜻한 메시지를 하나의 기록으로 남겨보세요",
   },
   {
-    id: "artwork",
-    eyebrow: "작품소개",
-    heading: "공들여 만든 작품을 상세하게 소개해보세요",
-    description:
-      "작품에 담긴 생각과 과정, 전하고 싶은 이야기를 함께 남겨보세요",
+    id: "pdf",
+    eyebrow: "방명록 내보내기",
+    heading: "전시의 추억을 PDF로 모아 간직하세요",
+    description: "하루 5번까지 방명록을 pdf로 내보낼 수 있어요",
   },
 ];

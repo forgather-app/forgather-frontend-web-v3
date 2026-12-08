@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import icForgatherMark from "@/assets/icons/landing/ic_forgather_mark.svg";
 import featureArtwork from "@/assets/images/landing/feature_artwork.png";
 import featureGuestbook from "@/assets/images/landing/feature_guestbook.png";
+import featurePdf from "@/assets/images/landing/feature_pdf.png";
 import featureShare from "@/assets/images/landing/feature_share.png";
 import featureSpace from "@/assets/images/landing/feature_space.png";
 import { MobileBreak } from "@/pages/landing/Landing.shared.styles";
@@ -16,6 +17,7 @@ const FEATURE_IMAGES: Record<LandingFeatureId, string> = {
   share: featureShare,
   guestbook: featureGuestbook,
   artwork: featureArtwork,
+  pdf: featurePdf,
 };
 
 /** 배경에 번갈아 배치되는 포게더 브랜드 마크 워터마크 */
