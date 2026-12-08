@@ -29,6 +29,7 @@ export const Header = styled.header`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 5px;
   padding: 24px 0 0;
 `;
 
