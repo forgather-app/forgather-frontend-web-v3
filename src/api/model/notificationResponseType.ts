@@ -7,11 +7,13 @@
  */
 
 /**
- * 알림 종류. 클라이언트는 이 값으로 아이콘 등 표시 방식을 고른다
+ * 알림 종류. GUEST_BOOK_CARD_WRITTEN: 방명록 작성, NOTICE_PUBLISHED: 공지 등록, ADMIN_MESSAGE: 운영자가 직접 보낸 알림. 값이 추가될 수 있으므로 모르는 값은 제목·본문만 표시한다
  */
 export type NotificationResponseType = typeof NotificationResponseType[keyof typeof NotificationResponseType];
 
 
 export const NotificationResponseType = {
-  PLACEHOLDER: 'PLACEHOLDER',
+  GUEST_BOOK_CARD_WRITTEN: 'GUEST_BOOK_CARD_WRITTEN',
+  NOTICE_PUBLISHED: 'NOTICE_PUBLISHED',
+  ADMIN_MESSAGE: 'ADMIN_MESSAGE',
 } as const;

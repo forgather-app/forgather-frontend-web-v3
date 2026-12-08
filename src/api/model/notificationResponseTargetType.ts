@@ -7,12 +7,15 @@
  */
 
 /**
- * 알림을 눌렀을 때 이동할 대상의 종류. SPACE: 스페이스. 이동할 대상이 없으면 null
+ * 알림 분류. GUEST_BOOK: 방명록, NOTICE: 공지, SPACE: 스페이스, EXTERNAL: 서비스 밖의 페이지. 분류가 없으면 null. 값이 추가될 수 있다
  * @nullable
  */
 export type NotificationResponseTargetType = typeof NotificationResponseTargetType[keyof typeof NotificationResponseTargetType] | null;
 
 
 export const NotificationResponseTargetType = {
+  GUEST_BOOK: 'GUEST_BOOK',
+  NOTICE: 'NOTICE',
   SPACE: 'SPACE',
+  EXTERNAL: 'EXTERNAL',
 } as const;

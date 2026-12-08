@@ -11,22 +11,27 @@ import type { NotificationResponseType } from './notificationResponseType';
 export interface NotificationResponse {
   /** 알림 ID */
   id?: number;
-  /** 알림 종류. 클라이언트는 이 값으로 아이콘 등 표시 방식을 고른다 */
+  /** 알림 종류. GUEST_BOOK_CARD_WRITTEN: 방명록 작성, NOTICE_PUBLISHED: 공지 등록, ADMIN_MESSAGE: 운영자가 직접 보낸 알림. 값이 추가될 수 있으므로 모르는 값은 제목·본문만 표시한다 */
   type?: NotificationResponseType;
   /** 알림 제목. 생성 시점에 렌더링해 저장한 문자열이며 최대 100자 */
   title?: string;
   /** 알림 본문. 생성 시점에 렌더링해 저장한 문자열이며 최대 500자 */
   body?: string;
   /**
-   * 알림을 눌렀을 때 이동할 대상의 종류. SPACE: 스페이스. 이동할 대상이 없으면 null
+   * 알림 분류. GUEST_BOOK: 방명록, NOTICE: 공지, SPACE: 스페이스, EXTERNAL: 서비스 밖의 페이지. 분류가 없으면 null. 값이 추가될 수 있다
    * @nullable
    */
   targetType?: NotificationResponseTargetType;
   /**
-   * 이동할 대상의 키. targetType이 SPACE이면 스페이스 코드. 이동할 대상이 없으면 null
+   * 분류 대상의 키. targetType이 GUEST_BOOK이면 스페이스 코드. 운영자가 직접 보낸 알림은 null
    * @nullable
    */
   targetKey?: string | null;
+  /**
+   * 알림을 눌렀을 때 이동할 주소. https://로 시작하는 URL이며 서비스 안의 화면도 전체 주소로 내려간다. 이동할 곳이 없으면 null
+   * @nullable
+   */
+  link?: string | null;
   /**
    * 읽음 처리 시각. 읽지 않았으면 null
    * @nullable
