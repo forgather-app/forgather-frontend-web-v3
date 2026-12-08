@@ -10,10 +10,13 @@ import type {
   ApiResponseNotificationsResponse,
   NotificationResponse,
 } from "@/api/model";
-import { NotificationResponseTargetType } from "@/api/model";
+import {
+  NotificationResponseTargetType,
+  NotificationResponseType,
+} from "@/api/model";
 import NavigationBarLayout from "@/components/layout/NavigationBarLayout/NavigationBarLayout";
 import useFlowBack from "@/hooks/@common/useFlowBack";
-import { formatCardTime } from "@/utils/date";
+import { formatRelativeNotificationTime } from "@/utils/date";
 import { throwIfRoutableError } from "@/utils/throwIfRoutableError";
 import NotificationListItem from "./components/NotificationListItem/NotificationListItem";
 import { groupNotificationsByDate } from "./groupNotificationsByDate";
@@ -64,10 +67,15 @@ const NotificationsPage = () => {
   const groups = groupNotificationsByDate(notifications);
 
   const handleItemClick = (notification: NotificationItem) => {
-    // targetType은 SPACE만 존재한다 — 방명록 알림은 해당 스페이스의 방명록 목록으로
-    // 이동한다. 그 외(공지 등)는 어떤 공지인지 식별할 필드가 없어 공지함 목록으로 보낸다.
+    // link가 알림을 눌렀을 때 이동할 전체 주소(서비스 내부 화면도 포함)를 내려준다.
+    if (notification.link) {
+      window.location.href = notification.link;
+      return;
+    }
+    // link가 없는 과거 데이터 대비 폴백: 방명록 알림은 해당 스페이스 방명록 목록으로,
+    // 그 외는 공지함 목록으로 이동한다.
     if (
-      notification.targetType === NotificationResponseTargetType.SPACE &&
+      notification.targetType === NotificationResponseTargetType.GUEST_BOOK &&
       notification.targetKey
     ) {
       navigate({
@@ -96,10 +104,19 @@ const NotificationsPage = () => {
               {group.items.map((notification) => (
                 <NotificationListItem
                   key={notification.id}
+                  type={
+                    notification.type ?? NotificationResponseType.ADMIN_MESSAGE
+                  }
                   title={notification.title ?? ""}
                   body={notification.body}
-                  time={formatCardTime(new Date(notification.createdAt))}
+                  time={formatRelativeNotificationTime(
+                    new Date(notification.createdAt),
+                  )}
                   isRead={notification.readAt != null}
+                  isExternalLink={
+                    notification.targetType ===
+                    NotificationResponseTargetType.EXTERNAL
+                  }
                   onClick={() => handleItemClick(notification)}
                 />
               ))}
