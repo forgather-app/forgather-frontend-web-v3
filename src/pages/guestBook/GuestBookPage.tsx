@@ -15,7 +15,6 @@ import useDelayedLoading from "@/hooks/@common/useDelayedLoading";
 import useInfiniteScroll from "@/hooks/@common/useInfiniteScroll";
 import useSnackBar from "@/hooks/@common/useSnackBar";
 import { throwIfRoutableError } from "@/utils/throwIfRoutableError";
-import GuestbookExportModal from "./components/GuestbookExportModal/GuestbookExportModal";
 import * as S from "./GuestBookPage.styles";
 
 const SKELETON_CARD_COUNT = 4;
@@ -25,6 +24,8 @@ interface GuestBookPageProps {
   spaceId: string;
   /** 일반 방명록 카드 클릭 핸들러 */
   onCardClick: (guestbookId: number) => void;
+  /** 방명록 내보내기 메뉴 클릭 핸들러 */
+  onExportClick: () => void;
 }
 
 // 생성된 useReadGuestBook 훅은 OpenAPI 스펙의 응답 미디어 타입 누락으로 응답 데이터가 Blob으로 잘못 타이핑되어 그대로 사용할 수 없다.
@@ -34,10 +35,13 @@ const fetchGuestBookPage = (spaceId: string, page: number) =>
     `/spaces/${spaceId}/guestbook?page=${page}&size=${CONSTRAINTS.GUEST_BOOK_LIST.PAGE_SIZE}`,
   );
 
-const GuestBookPage = ({ spaceId, onCardClick }: GuestBookPageProps) => {
+const GuestBookPage = ({
+  spaceId,
+  onCardClick,
+  onExportClick,
+}: GuestBookPageProps) => {
   const { showSnackBar } = useSnackBar();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   const {
     data,
@@ -117,7 +121,7 @@ const GuestBookPage = ({ spaceId, onCardClick }: GuestBookPageProps) => {
             items={[
               {
                 label: "방명록 내보내기",
-                onClick: () => setIsExportModalOpen(true),
+                onClick: onExportClick,
                 disabled: true,
               },
             ]}
@@ -131,11 +135,6 @@ const GuestBookPage = ({ spaceId, onCardClick }: GuestBookPageProps) => {
           ))}
         </S.GuestListContainer>
         <S.BottomSpacer />
-        <GuestbookExportModal
-          isOpen={isExportModalOpen}
-          onClose={() => setIsExportModalOpen(false)}
-          spaceId={spaceId}
-        />
       </S.ScrollArea>
     );
   }
@@ -162,7 +161,7 @@ const GuestBookPage = ({ spaceId, onCardClick }: GuestBookPageProps) => {
           items={[
             {
               label: "방명록 내보내기",
-              onClick: () => setIsExportModalOpen(true),
+              onClick: onExportClick,
               disabled: totalCount === 0,
             },
           ]}
@@ -193,11 +192,6 @@ const GuestBookPage = ({ spaceId, onCardClick }: GuestBookPageProps) => {
         </S.GuestListContainer>
       )}
       <S.BottomSpacer />
-      <GuestbookExportModal
-        isOpen={isExportModalOpen}
-        onClose={() => setIsExportModalOpen(false)}
-        spaceId={spaceId}
-      />
     </S.ScrollArea>
   );
 };

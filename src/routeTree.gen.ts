@@ -34,6 +34,7 @@ import { Route as SpacesSpaceIdGuestArtworksArtworkIdRouteImport } from './route
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdGuestbookIndexRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/guestbook/index'
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdEditIndexRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/edit/index'
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/create-product/index'
+import { Route as AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/guestbook/export'
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/guestbook/$guestbookId'
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdArtworksArtworkIdIndexRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/artworks/$artworkId/index'
 import { Route as AppOnlyAuthenticatedSpacesSpaceIdArtworksArtworkIdEditRouteImport } from './routes/_appOnly/_authenticated/spaces/$spaceId/artworks/$artworkId/edit'
@@ -179,6 +180,12 @@ const AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRoute =
     path: '/create-product/',
     getParentRoute: () => AppOnlyAuthenticatedSpacesSpaceIdRoute,
   } as any)
+const AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRoute =
+  AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRouteImport.update({
+    id: '/guestbook/export',
+    path: '/guestbook/export',
+    getParentRoute: () => AppOnlyAuthenticatedSpacesSpaceIdRoute,
+  } as any)
 const AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute =
   AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRouteImport.update({
     id: '/guestbook/$guestbookId',
@@ -220,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/spaces/$spaceId/': typeof AppOnlyAuthenticatedSpacesSpaceIdIndexRoute
   '/spaces/$spaceId/guest/guestbook/': typeof SpacesSpaceIdGuestGuestbookIndexRoute
   '/spaces/$spaceId/guestbook/$guestbookId': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute
+  '/spaces/$spaceId/guestbook/export': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRoute
   '/spaces/$spaceId/create-product/': typeof AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRoute
   '/spaces/$spaceId/edit/': typeof AppOnlyAuthenticatedSpacesSpaceIdEditIndexRoute
   '/spaces/$spaceId/guestbook/': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookIndexRoute
@@ -246,6 +254,7 @@ export interface FileRoutesByTo {
   '/spaces/$spaceId': typeof AppOnlyAuthenticatedSpacesSpaceIdIndexRoute
   '/spaces/$spaceId/guest/guestbook': typeof SpacesSpaceIdGuestGuestbookIndexRoute
   '/spaces/$spaceId/guestbook/$guestbookId': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute
+  '/spaces/$spaceId/guestbook/export': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRoute
   '/spaces/$spaceId/create-product': typeof AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRoute
   '/spaces/$spaceId/edit': typeof AppOnlyAuthenticatedSpacesSpaceIdEditIndexRoute
   '/spaces/$spaceId/guestbook': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookIndexRoute
@@ -277,6 +286,7 @@ export interface FileRoutesById {
   '/_appOnly/_authenticated/spaces/$spaceId/': typeof AppOnlyAuthenticatedSpacesSpaceIdIndexRoute
   '/spaces/$spaceId/guest/guestbook/': typeof SpacesSpaceIdGuestGuestbookIndexRoute
   '/_appOnly/_authenticated/spaces/$spaceId/guestbook/$guestbookId': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute
+  '/_appOnly/_authenticated/spaces/$spaceId/guestbook/export': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRoute
   '/_appOnly/_authenticated/spaces/$spaceId/create-product/': typeof AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRoute
   '/_appOnly/_authenticated/spaces/$spaceId/edit/': typeof AppOnlyAuthenticatedSpacesSpaceIdEditIndexRoute
   '/_appOnly/_authenticated/spaces/$spaceId/guestbook/': typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookIndexRoute
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/spaces/$spaceId/'
     | '/spaces/$spaceId/guest/guestbook/'
     | '/spaces/$spaceId/guestbook/$guestbookId'
+    | '/spaces/$spaceId/guestbook/export'
     | '/spaces/$spaceId/create-product/'
     | '/spaces/$spaceId/edit/'
     | '/spaces/$spaceId/guestbook/'
@@ -333,6 +344,7 @@ export interface FileRouteTypes {
     | '/spaces/$spaceId'
     | '/spaces/$spaceId/guest/guestbook'
     | '/spaces/$spaceId/guestbook/$guestbookId'
+    | '/spaces/$spaceId/guestbook/export'
     | '/spaces/$spaceId/create-product'
     | '/spaces/$spaceId/edit'
     | '/spaces/$spaceId/guestbook'
@@ -363,6 +375,7 @@ export interface FileRouteTypes {
     | '/_appOnly/_authenticated/spaces/$spaceId/'
     | '/spaces/$spaceId/guest/guestbook/'
     | '/_appOnly/_authenticated/spaces/$spaceId/guestbook/$guestbookId'
+    | '/_appOnly/_authenticated/spaces/$spaceId/guestbook/export'
     | '/_appOnly/_authenticated/spaces/$spaceId/create-product/'
     | '/_appOnly/_authenticated/spaces/$spaceId/edit/'
     | '/_appOnly/_authenticated/spaces/$spaceId/guestbook/'
@@ -554,6 +567,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRouteImport
       parentRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdRoute
     }
+    '/_appOnly/_authenticated/spaces/$spaceId/guestbook/export': {
+      id: '/_appOnly/_authenticated/spaces/$spaceId/guestbook/export'
+      path: '/guestbook/export'
+      fullPath: '/spaces/$spaceId/guestbook/export'
+      preLoaderRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRouteImport
+      parentRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdRoute
+    }
     '/_appOnly/_authenticated/spaces/$spaceId/guestbook/$guestbookId': {
       id: '/_appOnly/_authenticated/spaces/$spaceId/guestbook/$guestbookId'
       path: '/guestbook/$guestbookId'
@@ -581,6 +601,7 @@ declare module '@tanstack/react-router' {
 interface AppOnlyAuthenticatedSpacesSpaceIdRouteChildren {
   AppOnlyAuthenticatedSpacesSpaceIdIndexRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdIndexRoute
   AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute
+  AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRoute
   AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRoute
   AppOnlyAuthenticatedSpacesSpaceIdEditIndexRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdEditIndexRoute
   AppOnlyAuthenticatedSpacesSpaceIdGuestbookIndexRoute: typeof AppOnlyAuthenticatedSpacesSpaceIdGuestbookIndexRoute
@@ -594,6 +615,8 @@ const AppOnlyAuthenticatedSpacesSpaceIdRouteChildren: AppOnlyAuthenticatedSpaces
       AppOnlyAuthenticatedSpacesSpaceIdIndexRoute,
     AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute:
       AppOnlyAuthenticatedSpacesSpaceIdGuestbookGuestbookIdRoute,
+    AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRoute:
+      AppOnlyAuthenticatedSpacesSpaceIdGuestbookExportRoute,
     AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRoute:
       AppOnlyAuthenticatedSpacesSpaceIdCreateProductIndexRoute,
     AppOnlyAuthenticatedSpacesSpaceIdEditIndexRoute:
