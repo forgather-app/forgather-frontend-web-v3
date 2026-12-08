@@ -3,7 +3,7 @@ export const theme = {
     title1: {
       fontWeight: 700,
       fontSize: "24px",
-      lineHeight: "120%",
+      lineHeight: "140%",
       letterSpacing: "-0.02em",
     },
     heading1: {
@@ -27,25 +27,25 @@ export const theme = {
     body1: {
       fontWeight: 700,
       fontSize: "16px",
-      lineHeight: "160%",
+      lineHeight: "150%",
       letterSpacing: "-0.02em",
     },
     body2: {
       fontWeight: 600,
       fontSize: "16px",
-      lineHeight: "160%",
+      lineHeight: "150%",
       letterSpacing: "-0.02em",
     },
     body3: {
       fontWeight: 500,
       fontSize: "16px",
-      lineHeight: "160%",
+      lineHeight: "150%",
       letterSpacing: "-0.02em",
     },
     body4: {
       fontWeight: 400,
       fontSize: "16px",
-      lineHeight: "160%",
+      lineHeight: "150%",
       letterSpacing: "-0.02em",
     },
     subBody: {
@@ -90,6 +90,7 @@ export const theme = {
       purple: "#6247FF",
       purple50: "#8974FF",
       purple100: "#DAD4FF",
+      purple200: "#A797FF",
     },
     gray: {
       white: "#FFFFFF",

@@ -20,6 +20,12 @@ function RouteComponent() {
           params: { spaceId, guestbookId: String(guestbookId) },
         })
       }
+      onExportClick={() =>
+        navigate({
+          to: "/spaces/$spaceId/guestbook/export",
+          params: { spaceId },
+        })
+      }
     />
   );
 }

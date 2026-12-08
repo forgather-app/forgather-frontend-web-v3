@@ -61,6 +61,8 @@ function RouteComponent() {
       match.routeId ===
         "/_appOnly/_authenticated/spaces/$spaceId/guestbook/$guestbookId" ||
       match.routeId ===
+        "/_appOnly/_authenticated/spaces/$spaceId/guestbook/export" ||
+      match.routeId ===
         "/_appOnly/_authenticated/spaces/$spaceId/create-product/" ||
       match.routeId === "/_appOnly/_authenticated/spaces/$spaceId/edit/",
   );
