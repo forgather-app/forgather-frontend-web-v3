@@ -3,7 +3,10 @@ import { useState } from "react";
 import Button from "@/components/@common/Button/Button";
 import TextField from "@/components/@common/TextField/TextField";
 import { CONSTRAINTS } from "@/constants/constraints";
-import { validateArtistName } from "@/pages/signUp/validate/validateArtistName";
+import {
+  validateArtistName,
+  validateArtistNameMaxLength,
+} from "@/pages/signUp/validate/validateArtistName";
 import ItemLayout from "@/shared/funnel/ItemLayout";
 import * as S from "./ArtistNameStep.styles";
 
@@ -15,6 +18,8 @@ const ArtistNameStep = ({ onNext }: ArtistNameStepProps) => {
   const [artistName, setArtistName] = useState("");
 
   const isValid = validateArtistName(artistName);
+  const maxLengthResult = validateArtistNameMaxLength(artistName);
+  const errorMessage = maxLengthResult === true ? undefined : maxLengthResult;
 
   return (
     <ItemLayout
@@ -33,6 +38,7 @@ const ArtistNameStep = ({ onNext }: ArtistNameStepProps) => {
           value={artistName}
           maxCount={CONSTRAINTS.SIGN_UP.ARTIST_NAME_MAX_LENGTH}
           placeholder="닉네임을 입력해주세요"
+          errorMessage={errorMessage}
           onChange={(e) => setArtistName(e.target.value)}
           aria-label="닉네임"
           autoFocus
