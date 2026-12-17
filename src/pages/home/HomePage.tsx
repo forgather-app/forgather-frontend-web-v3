@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useGetProfile } from "@/api/generated/host-호스트";
+import { useCountUnread } from "@/api/generated/notification-알림";
 import {
   getGetSpacesInformationQueryKey,
   useFeatureSpaces,
@@ -10,9 +11,10 @@ import {
 import type {
   ApiResponseHostProfileResponse,
   ApiResponseHostSpaceResponse,
+  ApiResponseUnreadNotificationCountResponse,
   HostSpaceItemResponse,
 } from "@/api/model";
-import IcPerson from "@/assets/icons/ic_person.svg?react";
+import IcBell from "@/assets/icons/ic_bell.svg?react";
 import BottomSheet from "@/components/@common/BottomSheet/BottomSheet";
 import Button from "@/components/@common/Button/Button";
 import ProfileImage from "@/components/@common/ProfileImage/ProfileImage";
@@ -66,6 +68,15 @@ const HomePage = () => {
     },
   });
 
+  // 뱃지 표시용 보조 데이터이므로 실패해도 홈 화면 렌더링을 막지 않는다 (throwIfRoutableError 미적용)
+  const { data: unreadCount } = useCountUnread({
+    query: {
+      select: (response) =>
+        (response as unknown as ApiResponseUnreadNotificationCountResponse).data
+          ?.unreadCount ?? 0,
+    },
+  });
+
   const showSkeleton = useDelayedLoading(isPending);
 
   // 에러가 있으면 항상 throw하므로 아래 return은 타입 좁히기 용도일 뿐 실제로 렌더링되지 않는다
@@ -111,7 +122,11 @@ const HomePage = () => {
     <S.HomePageContainer>
       <S.PageWrapper>
         <S.Header>
-          <S.UserProfile>
+          <S.UserProfile
+            type="button"
+            aria-label="마이페이지"
+            onClick={() => navigate({ to: "/my-page" })}
+          >
             <ProfileImage
               src={profile?.photoPath ? getImageUrl(profile.photoPath) : ""}
               size={40}
@@ -121,10 +136,17 @@ const HomePage = () => {
           <S.HeaderActions>
             <S.IconButton
               type="button"
-              aria-label="마이페이지"
-              onClick={() => navigate({ to: "/my-page" })}
+              aria-label={
+                unreadCount ? `알림, 읽지 않은 알림 ${unreadCount}개` : "알림"
+              }
+              onClick={() => navigate({ to: "/notifications" })}
             >
-              <IcPerson width={24} height={24} aria-hidden />
+              <IcBell width={24} height={24} aria-hidden />
+              {!!unreadCount && (
+                <S.Badge aria-hidden>
+                  {unreadCount > 99 ? "99" : unreadCount}
+                </S.Badge>
+              )}
             </S.IconButton>
             <S.IconButton
               type="button"

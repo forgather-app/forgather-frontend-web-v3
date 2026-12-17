@@ -6,17 +6,31 @@
  * OpenAPI spec version: 2.0.0
  */
 import {
-  useMutation
+  useMutation,
+  useQuery,
+  useSuspenseQuery
 } from '@tanstack/react-query';
 import type {
+  DataTag,
+  DefinedInitialDataOptions,
+  DefinedUseQueryResult,
   MutationFunction,
   QueryClient,
+  QueryFunction,
+  QueryKey,
+  UndefinedInitialDataOptions,
   UseMutationOptions,
-  UseMutationResult
+  UseMutationResult,
+  UseQueryOptions,
+  UseQueryResult,
+  UseSuspenseQueryOptions,
+  UseSuspenseQueryResult
 } from '@tanstack/react-query';
 
 import type {
-  RegisterNotificationDeviceRequest
+  GetNotificationsParams,
+  RegisterNotificationDeviceRequest,
+  UpdateNotificationSettingRequest
 } from '../model';
 
 import { customFetcher } from '../customFetcher';
@@ -111,6 +125,670 @@ export const useRegister = <TError = unknown,
       return useMutation(getRegisterMutationOptions(options), queryClient);
     }
     /**
+ * 로그인한 호스트의 푸시 알림 수신 설정을 조회합니다. 설정을 변경한 적이 없으면 기본값 true를 반환합니다.
+ * @summary 푸시 알림 설정 조회
+ */
+export type getSettingResponse200 = {
+  data: Blob
+  status: 200
+}
+
+export type getSettingResponseSuccess = (getSettingResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getSettingResponse = (getSettingResponseSuccess)
+
+export const getGetSettingUrl = () => {
+
+
+  
+
+  return `/notifications/settings`
+}
+
+export const getSetting = async ( options?: RequestInit): Promise<getSettingResponse> => {
+  
+  return customFetcher<getSettingResponse>(getGetSettingUrl(),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+  
+
+
+
+
+export const getGetSettingQueryKey = () => {
+    return [
+    `/notifications/settings`
+    ] as const;
+    }
+
+    
+export const getGetSettingQueryOptions = <TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSettingQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSetting>>> = ({ signal }) => getSetting({ signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSettingQueryResult = NonNullable<Awaited<ReturnType<typeof getSetting>>>
+export type GetSettingQueryError = unknown
+
+
+export function useGetSetting<TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSetting>>,
+          TError,
+          Awaited<ReturnType<typeof getSetting>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSetting<TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSetting>>,
+          TError,
+          Awaited<ReturnType<typeof getSetting>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSetting<TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary 푸시 알림 설정 조회
+ */
+
+export function useGetSetting<TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSettingQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+export const getGetSettingSuspenseQueryOptions = <TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>( options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSettingQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSetting>>> = ({ signal }) => getSetting({ signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseSuspenseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSettingSuspenseQueryResult = NonNullable<Awaited<ReturnType<typeof getSetting>>>
+export type GetSettingSuspenseQueryError = unknown
+
+
+export function useGetSettingSuspense<TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>(
+  options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSettingSuspense<TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>(
+  options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSettingSuspense<TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>(
+  options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary 푸시 알림 설정 조회
+ */
+
+export function useGetSettingSuspense<TData = Awaited<ReturnType<typeof getSetting>>, TError = unknown>(
+  options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getSetting>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient 
+ ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSettingSuspenseQueryOptions(options)
+
+  const query = useSuspenseQuery(queryOptions, queryClient) as  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+/**
+ * 로그인한 호스트의 푸시 알림 수신 여부를 변경합니다. 끄면 푸시만 보내지 않으며, 알림함 알림은 설정과 무관하게 계속 쌓입니다. 최초 저장 경합은 서버가 한 번 재시도하며, 재시도에서도 충돌하면 409 Conflict를 반환합니다.
+ * @summary 푸시 알림 설정 변경
+ */
+export type updateSettingResponse200 = {
+  data: Blob
+  status: 200
+}
+
+export type updateSettingResponseSuccess = (updateSettingResponse200) & {
+  headers: Headers;
+};
+;
+
+export type updateSettingResponse = (updateSettingResponseSuccess)
+
+export const getUpdateSettingUrl = () => {
+
+
+  
+
+  return `/notifications/settings`
+}
+
+export const updateSetting = async (updateNotificationSettingRequest: UpdateNotificationSettingRequest, options?: RequestInit): Promise<updateSettingResponse> => {
+  
+  return customFetcher<updateSettingResponse>(getUpdateSettingUrl(),
+  {      
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      updateNotificationSettingRequest,)
+  }
+);}
+  
+
+
+
+export const getUpdateSettingMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSetting>>, TError,{data: UpdateNotificationSettingRequest}, TContext>, request?: SecondParameter<typeof customFetcher>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateSetting>>, TError,{data: UpdateNotificationSettingRequest}, TContext> => {
+
+const mutationKey = ['updateSetting'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSetting>>, {data: UpdateNotificationSettingRequest}> = (props) => {
+          const {data} = props ?? {};
+
+          return  updateSetting(data,requestOptions)
+        }
+
+
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateSettingMutationResult = NonNullable<Awaited<ReturnType<typeof updateSetting>>>
+    export type UpdateSettingMutationBody = UpdateNotificationSettingRequest
+    export type UpdateSettingMutationError = unknown
+
+    /**
+ * @summary 푸시 알림 설정 변경
+ */
+export const useUpdateSetting = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSetting>>, TError,{data: UpdateNotificationSettingRequest}, TContext>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateSetting>>,
+        TError,
+        {data: UpdateNotificationSettingRequest},
+        TContext
+      > => {
+      return useMutation(getUpdateSettingMutationOptions(options), queryClient);
+    }
+    /**
+ * 로그인한 호스트의 읽지 않은 알림을 모두 읽음 처리합니다. 멱등입니다. 호출 시점의 미읽음 전체가 대상이므로, 목록을 조회한 뒤 호출 전에 들어온 알림도 읽음 처리됩니다. 알림 화면에서 1페이지를 조회하고 렌더링한 뒤 호출합니다.
+ * @summary 알림 전체 읽음 처리
+ */
+export type readAllResponse200 = {
+  data: Blob
+  status: 200
+}
+
+export type readAllResponseSuccess = (readAllResponse200) & {
+  headers: Headers;
+};
+;
+
+export type readAllResponse = (readAllResponseSuccess)
+
+export const getReadAllUrl = () => {
+
+
+  
+
+  return `/notifications/read`
+}
+
+export const readAll = async ( options?: RequestInit): Promise<readAllResponse> => {
+  
+  return customFetcher<readAllResponse>(getReadAllUrl(),
+  {      
+    ...options,
+    method: 'PATCH'
+    
+    
+  }
+);}
+  
+
+
+
+export const getReadAllMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof readAll>>, TError,void, TContext>, request?: SecondParameter<typeof customFetcher>}
+): UseMutationOptions<Awaited<ReturnType<typeof readAll>>, TError,void, TContext> => {
+
+const mutationKey = ['readAll'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof readAll>>, void> = () => {
+          
+
+          return  readAll(requestOptions)
+        }
+
+
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReadAllMutationResult = NonNullable<Awaited<ReturnType<typeof readAll>>>
+    
+    export type ReadAllMutationError = unknown
+
+    /**
+ * @summary 알림 전체 읽음 처리
+ */
+export const useReadAll = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof readAll>>, TError,void, TContext>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof readAll>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getReadAllMutationOptions(options), queryClient);
+    }
+    /**
+ * 로그인한 호스트의 알림을 조회합니다. 페이지는 1부터 시작하고 기본 크기는 15입니다. 정렬은 요청과 관계없이 생성일과 id 내림차순입니다. 삭제된 알림은 포함하지 않습니다.
+ * @summary 알림함 목록 조회
+ */
+export type getNotificationsResponse200 = {
+  data: Blob
+  status: 200
+}
+
+export type getNotificationsResponseSuccess = (getNotificationsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getNotificationsResponse = (getNotificationsResponseSuccess)
+
+export const getGetNotificationsUrl = (params?: GetNotificationsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/notifications?${stringifiedParams}` : `/notifications`
+}
+
+export const getNotifications = async (params?: GetNotificationsParams, options?: RequestInit): Promise<getNotificationsResponse> => {
+  
+  return customFetcher<getNotificationsResponse>(getGetNotificationsUrl(params),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+  
+
+
+
+
+export const getGetNotificationsQueryKey = (params?: GetNotificationsParams,) => {
+    return [
+    `/notifications`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+    
+export const getGetNotificationsQueryOptions = <TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(params?: GetNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetNotificationsQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getNotifications>>> = ({ signal }) => getNotifications(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetNotificationsQueryResult = NonNullable<Awaited<ReturnType<typeof getNotifications>>>
+export type GetNotificationsQueryError = unknown
+
+
+export function useGetNotifications<TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(
+ params: undefined |  GetNotificationsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getNotifications>>,
+          TError,
+          Awaited<ReturnType<typeof getNotifications>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetNotifications<TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(
+ params?: GetNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getNotifications>>,
+          TError,
+          Awaited<ReturnType<typeof getNotifications>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetNotifications<TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(
+ params?: GetNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary 알림함 목록 조회
+ */
+
+export function useGetNotifications<TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(
+ params?: GetNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetNotificationsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+export const getGetNotificationsSuspenseQueryOptions = <TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(params?: GetNotificationsParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetNotificationsQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getNotifications>>> = ({ signal }) => getNotifications(params, { signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseSuspenseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetNotificationsSuspenseQueryResult = NonNullable<Awaited<ReturnType<typeof getNotifications>>>
+export type GetNotificationsSuspenseQueryError = unknown
+
+
+export function useGetNotificationsSuspense<TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(
+ params: undefined |  GetNotificationsParams, options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetNotificationsSuspense<TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(
+ params?: GetNotificationsParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetNotificationsSuspense<TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(
+ params?: GetNotificationsParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary 알림함 목록 조회
+ */
+
+export function useGetNotificationsSuspense<TData = Awaited<ReturnType<typeof getNotifications>>, TError = unknown>(
+ params?: GetNotificationsParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getNotifications>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient 
+ ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetNotificationsSuspenseQueryOptions(params,options)
+
+  const query = useSuspenseQuery(queryOptions, queryClient) as  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+/**
+ * 로그인한 호스트의 읽지 않은 알림 개수를 조회합니다. 99+ 같은 표시 상한은 클라이언트가 처리합니다.
+ * @summary 읽지 않은 알림 개수 조회
+ */
+export type countUnreadResponse200 = {
+  data: Blob
+  status: 200
+}
+
+export type countUnreadResponseSuccess = (countUnreadResponse200) & {
+  headers: Headers;
+};
+;
+
+export type countUnreadResponse = (countUnreadResponseSuccess)
+
+export const getCountUnreadUrl = () => {
+
+
+  
+
+  return `/notifications/unread-count`
+}
+
+export const countUnread = async ( options?: RequestInit): Promise<countUnreadResponse> => {
+  
+  return customFetcher<countUnreadResponse>(getCountUnreadUrl(),
+  {      
+    ...options,
+    method: 'GET'
+    
+    
+  }
+);}
+  
+
+
+
+
+export const getCountUnreadQueryKey = () => {
+    return [
+    `/notifications/unread-count`
+    ] as const;
+    }
+
+    
+export const getCountUnreadQueryOptions = <TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getCountUnreadQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof countUnread>>> = ({ signal }) => countUnread({ signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type CountUnreadQueryResult = NonNullable<Awaited<ReturnType<typeof countUnread>>>
+export type CountUnreadQueryError = unknown
+
+
+export function useCountUnread<TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof countUnread>>,
+          TError,
+          Awaited<ReturnType<typeof countUnread>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCountUnread<TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof countUnread>>,
+          TError,
+          Awaited<ReturnType<typeof countUnread>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCountUnread<TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary 읽지 않은 알림 개수 조회
+ */
+
+export function useCountUnread<TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getCountUnreadQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+export const getCountUnreadSuspenseQueryOptions = <TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>( options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getCountUnreadQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof countUnread>>> = ({ signal }) => countUnread({ signal, ...requestOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseSuspenseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type CountUnreadSuspenseQueryResult = NonNullable<Awaited<ReturnType<typeof countUnread>>>
+export type CountUnreadSuspenseQueryError = unknown
+
+
+export function useCountUnreadSuspense<TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>(
+  options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCountUnreadSuspense<TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>(
+  options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCountUnreadSuspense<TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>(
+  options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary 읽지 않은 알림 개수 조회
+ */
+
+export function useCountUnreadSuspense<TData = Awaited<ReturnType<typeof countUnread>>, TError = unknown>(
+  options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof countUnread>>, TError, TData>>, request?: SecondParameter<typeof customFetcher>}
+ , queryClient?: QueryClient 
+ ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getCountUnreadSuspenseQueryOptions(options)
+
+  const query = useSuspenseQuery(queryOptions, queryClient) as  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+/**
  * 로그인한 호스트 소유의 푸시 토큰을 해제합니다. 멱등이며 토큰이 없거나 다른 호스트 소유여도 200 OK로 응답합니다. 로그아웃 직전에 호출합니다.
  * @summary 푸시 디바이스 토큰 해제
  */
